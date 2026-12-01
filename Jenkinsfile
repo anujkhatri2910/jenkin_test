@@ -1,26 +1,46 @@
-pipeline { 
-    agent any 
-    stages { 
-        stage('checkout') { 
-            steps { 
-                git url: 'https://github.com/anujkhatri2910/jenkin_test.git', branch: 'main'
-                sh "ls -ltr" 
+pipeline {
+    agent any
+
+    options {
+        skipDefaultCheckout(true)
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+                sh 'ls -ltr'
                 echo 'Checkout completed.'
-            } 
-        } 
-        stage('setup') { 
-            steps { 
-                sh "pip install -r requirements.txt"
-                echo 'setup completed.' 
-            } 
+            }
         }
-        stage('test') { 
-            steps { 
-                sh "python test.py"
-                echo 'test completed.' 
-            } 
+
+        stage('Setup') {
+            steps {
+                sh '''
+                    python3 --version
+                    python3 -m venv .venv
+                    .venv/bin/python -m pip install -r requirements.txt
+                '''
+                echo 'Setup completed.'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh '.venv/bin/python test.py'
+                echo 'Test completed.'
+            }
         }
     }
-}        
 
-    
+    post {
+        success {
+            echo 'Pipeline executed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check console output.'
+        }
+    }
+}
