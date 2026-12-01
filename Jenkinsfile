@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        SERVER_CREDs = credentials('sever-cred')
+    }
+
     options {
         skipDefaultCheckout(true)
     }
@@ -22,6 +26,9 @@ pipeline {
                     python3 -m venv .venv
                     .venv/bin/python -m pip install -r requirements.txt
                 '''
+                echo "my credentials are ${SERVER_CREDs}"
+                echo "my credentials are ${SERVER_CREDs_USR}"
+                echo "my credentials are ${SERVER_CREDs_PSW}"
                 echo 'Setup completed.'
             }
         }
