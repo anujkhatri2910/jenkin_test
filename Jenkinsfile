@@ -2,7 +2,10 @@ pipeline {
     agent any
 
     environment {
-        SERVER_CREDS = credentials('server-cred')
+        DB_HOST = '192.186.10.19'
+        USERNAME = 'user1'
+        PASSWORD = 'password1'
+
     }
 
     options {
@@ -26,6 +29,7 @@ pipeline {
                     python3 -m venv .venv
                     .venv/bin/python -m pip install -r requirements.txt
                 '''
+                echo "The databae host is: ${DB_HOST}"
 
                 echo 'Setup completed.'
             }
@@ -37,6 +41,7 @@ pipeline {
                     test -n "$SERVER_CREDS_USR"
                     test -n "$SERVER_CREDS_PSW"
                 '''
+                echo "the databse username is :${USERNAME}"
 
                 echo 'Credentials loaded successfully.'
             }
@@ -46,6 +51,7 @@ pipeline {
             steps {
                 sh '.venv/bin/python test.py'
                 echo 'Test completed.'
+                echo "the database password is :${PASSWORD}"
             }
         }
     }
