@@ -1,11 +1,13 @@
 pipeline {
     agent any
 
+    triggers {
+        githubPush()
+    }
+
     environment {
         DB_HOST = '192.186.10.19'
-        USERNAME = 'user2'
-        PASSWORD = 'password2'
-
+        SERVER_CREDS = credentials('server_cred')
     }
 
     options {
@@ -29,8 +31,8 @@ pipeline {
                     python3 -m venv .venv
                     .venv/bin/python -m pip install -r requirements.txt
                 '''
-                echo "The databae host is: ${DB_HOST}"
 
+                echo "Database host: ${DB_HOST}"
                 echo 'Setup completed.'
             }
         }
@@ -38,20 +40,29 @@ pipeline {
         stage('Validate Credentials') {
             steps {
                 sh '''
-                    test -n "$SERVER_CREDS_USR"
-                    test -n "$SERVER_CREDS_PSW"
-                '''
-                echo "the databse username is :${USERNAME}"
+                    set +x
 
-                echo 'Credentials loaded successfully.'
+                    if [ -z "$SERVER_CREDS_USR" ]; then
+                        echo "Username is missing"
+                        exit 1
+                    fi
+
+                    if [ -z "$SERVER_CREDS_PSW" ]; then
+                        echo "Password is missing"
+                        exit 1
+                    fi
+
+                    echo "Username loaded successfully"
+                    echo "Password loaded successfully"
+                '''
             }
         }
 
         stage('Test') {
             steps {
+                sh '.venv/bin/python -m py_compile test.py'
                 sh '.venv/bin/python test.py'
                 echo 'Test completed.'
-                echo "the database password is :${PASSWORD}"
             }
         }
     }
