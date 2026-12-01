@@ -3,8 +3,8 @@ pipeline {
 
     environment {
         DB_HOST = '192.186.10.19'
-        USERNAME = 'user1'
-        PASSWORD = 'password1'
+        USERNAME = 'user2'
+        PASSWORD = 'password2'
 
     }
 
