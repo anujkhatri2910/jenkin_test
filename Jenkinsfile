@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    environment {
-        SERVER_CREDs = credentials('server_cred')
-    }
-
     options {
         skipDefaultCheckout(true)
     }
