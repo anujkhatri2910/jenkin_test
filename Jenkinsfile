@@ -43,6 +43,7 @@ pipeline {
                 '''
                 echo "The username is: ${USERNAME}"
                 echo "The password is: ${PASSWORD}"
+                echo "Commit ID: ${env.GIT_COMMIT}"
             }
         }
     }
