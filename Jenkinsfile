@@ -6,6 +6,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -16,22 +17,33 @@ pipeline {
         stage('Setup') {
             steps {
                 sh '''
+                    python3 --version
                     python3 -m venv .venv
+
                     .venv/bin/python -m pip install --upgrade pip
+
                     .venv/bin/python -m pip install -r requirements.txt
+
+                    .venv/bin/python -m pip list
                 '''
             }
         }
 
         stage('Test') {
             steps {
-                sh '.venv/bin/python -m pytest -v'
-                echo 'This is flaskpipeline test'
+                sh '''
+                    .venv/bin/python -m pytest -v --junitxml=test-results.xml
+                '''
             }
         }
     }
 
     post {
+        always {
+            junit testResults: 'test-results.xml',
+                  allowEmptyResults: true
+        }
+
         success {
             echo 'Pipeline completed successfully'
         }
