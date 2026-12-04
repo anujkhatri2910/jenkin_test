@@ -1,9 +1,6 @@
+
 pipeline {
     agent any
-
-    environment {
-        SERVER_CREDS = credentials('server-creds')
-    }
 
     options {
         skipDefaultCheckout()
@@ -30,7 +27,6 @@ pipeline {
 
                     .venv/bin/python -m pip list
                 '''
-                echo "The server cred is : ${SERVER_CREDS}"
             }
         }
 
@@ -39,15 +35,20 @@ pipeline {
                 sh '''
                     .venv/bin/python -m pytest -v --junitxml=test-results.xml
                 '''
+
                 echo "Commit ID: ${env.GIT_COMMIT}"
-                echo "server user is : ${SERVER_CREDS_USR}"
-                echo "server password is : ${SERVER_CREDS_PSW}"
             }
         }
+
         stage('Deployment') {
             input {
                 message "Do you want to deploy the application?"
                 ok "yes"
+            }
+
+            steps {
+                echo 'Deployment approved'
+                echo 'Deploying application'
             }
         }
     }
