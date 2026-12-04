@@ -1,6 +1,12 @@
 pipeline {
     agent any
 
+    environment {
+        DB_HOST = '192.168.1.100'
+        USERNAME = 'admin'
+        PASSWORD = 'password123'
+    }
+
     options {
         skipDefaultCheckout()
     }
@@ -26,6 +32,7 @@ pipeline {
 
                     .venv/bin/python -m pip list
                 '''
+                echo "The Database Host is: ${DB_HOST}"
             }
         }
 
@@ -34,6 +41,8 @@ pipeline {
                 sh '''
                     .venv/bin/python -m pytest -v --junitxml=test-results.xml
                 '''
+                echo "The username is: ${USERNAME}"
+                echo "The password is: ${PASSWORD}"
             }
         }
     }
