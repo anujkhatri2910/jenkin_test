@@ -44,6 +44,12 @@ pipeline {
                 echo "server password is : ${SERVER_CREDS_PSW}"
             }
         }
+        stage('Deployment') {
+            input {
+                message "Do you want to deploy the application?"
+                ok "yes"
+            }
+        }
     }
 
     post {
