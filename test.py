@@ -1,7 +1,2 @@
-print("hello world")
-print("This is a test file.")
-print("This file is used for testing purposes.")
-print("I had made changes is this py file.")
-print("This is the final line of the test file.")
-print ("this is for jenkinsfile")
-print("heloo world2")
+print("new jenkins test")
+

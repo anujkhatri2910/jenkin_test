@@ -4,4 +4,4 @@
 
 Second commit!
 
-This is with out jenkin pushing to github
+Reconnecting with jenkins server to git hub
