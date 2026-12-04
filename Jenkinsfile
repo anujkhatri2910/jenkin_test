@@ -2,9 +2,7 @@ pipeline {
     agent any
 
     environment {
-        DB_HOST = '192.168.1.100'
-        USERNAME = 'admin'
-        PASSWORD = 'password123'
+        SERVER_CREDS = credentials('server-creds')
     }
 
     options {
@@ -32,7 +30,7 @@ pipeline {
 
                     .venv/bin/python -m pip list
                 '''
-                echo "The Database Host is: ${DB_HOST}"
+                echo "The server cred is : ${SERVER_CREDS}"
             }
         }
 
@@ -41,9 +39,9 @@ pipeline {
                 sh '''
                     .venv/bin/python -m pytest -v --junitxml=test-results.xml
                 '''
-                echo "The username is: ${USERNAME}"
-                echo "The password is: ${PASSWORD}"
                 echo "Commit ID: ${env.GIT_COMMIT}"
+                echo "server user is : ${SERVER_CREDS_USR}"
+                echo "server password is : ${SERVER_CREDS_PSW}"
             }
         }
     }
