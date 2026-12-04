@@ -1,8 +1,8 @@
 pipeline {
     agent any
 
-    stages {
-        step{
+    stage('checkout') {
+        steps{
             git url:'https://github.com/anujkhatri2910/jenkin_test.git', branch:'main'
             sh "ls -ltr"
         }
@@ -12,10 +12,12 @@ pipeline {
             sh "pip install -r requirements.txt"
         }
     }    
-    satge('test') {
-        step {
+    stage('test') {
+        steps {
             sh "pytest"
         }
     }
         
+}
+
 }
