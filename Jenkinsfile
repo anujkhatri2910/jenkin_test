@@ -18,6 +18,7 @@ pipeline {
         stage('test') {
             steps {
                 sh "pytest"
+                echo "This is Flask-Pipeline test"
             }
         }
     }
