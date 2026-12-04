@@ -1,25 +1,43 @@
 pipeline {
     agent any
 
+    options {
+        skipDefaultCheckout()
+    }
+
     stages {
-        stage('checkout') {
+        stage('Checkout') {
             steps {
-                git url: 'https://github.com/anujkhatri2910/jenkin_test.git', branch: 'main'
-                sh "ls -ltr"
+                checkout scm
+                sh 'ls -ltr'
             }
         }
 
-        stage('setup') {
+        stage('Setup') {
             steps {
-                sh "pip install -r requirements.txt"
+                sh '''
+                    python3 -m venv .venv
+                    .venv/bin/python -m pip install --upgrade pip
+                    .venv/bin/python -m pip install -r requirements.txt
+                '''
             }
         }
 
-        stage('test') {
+        stage('Test') {
             steps {
-                sh "pytest"
-                echo "This is flaskpipeline test"
+                sh '.venv/bin/python -m pytest -v'
+                echo 'This is flaskpipeline test'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+
+        failure {
+            echo 'Pipeline failed. Check console output'
         }
     }
 }
