@@ -2,41 +2,20 @@ pipeline {
     agent any
 
     stages {
-
-        stage('Environment Check') {
-            steps {
-                sh 'whoami'
-                sh 'python3 --version'
-                sh 'git --version'
-            }
+        step{
+            git url:'https://github.com/anujkhatri2910/jenkin_test.git', branch:'main'
+            sh "ls -ltr"
         }
 
-        stage('Build') {
-            steps {
-                echo 'Building application'
-            }
+    stage('setup'){
+        setps {
+            sh "pip install -r requirements.txt"
         }
-
-        stage('Test') {
-            steps {
-                sh 'python3 -c "assert 2 + 2 == 4"'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Simulating application deployment'
-            }
+    }    
+    satge('test') {
+        step {
+            sh "pytest"
         }
     }
-
-    post {
-        success {
-            echo 'Pipeline completed successfully'
-        }
-
-        failure {
-            echo 'Pipeline failed'
-        }
-    }
+        
 }
